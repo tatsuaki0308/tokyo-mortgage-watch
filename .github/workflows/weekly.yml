@@ -27,10 +27,16 @@ jobs:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
     steps:
-      - name: Check out repository
+      - name: Check out latest main branch
         uses: actions/checkout@v4
         with:
+          ref: main
+          fetch-depth: 0
           persist-credentials: true
+      - name: Refresh branch before scan
+        run: |
+          git fetch origin main
+          git checkout -B main origin/main
       - name: Prepare Python
         uses: actions/setup-python@v5
         with:
@@ -42,21 +48,51 @@ jobs:
         id: scan
         continue-on-error: true
         run: python scripts/check.py
-      - name: Write scan results back to repository
+      - name: Write scan results back to repository (retry safely if branch moved)
+        shell: bash
         run: |
+          set -euo pipefail
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add data/state.json data/history.json data/snapshots.json
-          if ! git diff --cached --quiet; then
+          for attempt in 1 2 3; do
+            git fetch origin main
+            if [ "$(git rev-parse HEAD)" != "$(git rev-parse origin/main)" ]; then
+              echo "::notice::main advanced during the scan; recalculating against latest baseline."
+              git reset --hard origin/main
+              python scripts/check.py
+            fi
+            git add data/state.json data/history.json data/snapshots.json
+            if git diff --cached --quiet; then
+              echo "No scan data changes to push."
+              break
+            fi
             git commit -m "chore: refresh mortgage scan status [skip ci]"
-            git push
-          fi
+            if git push origin HEAD:main; then
+              echo "Saved scan results on main."
+              break
+            fi
+            if [ "$attempt" -eq 3 ]; then
+              echo "::error::Couldn't save results after three attempts."
+              exit 1
+            fi
+            echo "::warning::main changed just before push; will re-run scan against latest baseline."
+          done
       - name: Summarize scan health
         run: |
           if [ "${{ steps.scan.outcome }}" != "success" ]; then
-            echo "::warning::全銀行の公式ページ取得に失敗した可能性があります。更新なしではありません。"
+            echo "::warning::一部または全部の公式ページ取得に失敗した可能性があります。更新なしではありません。"
             echo "⚠️ データ取得失敗。GitHub Pages上の取得状況を確認してください。" >> "$GITHUB_STEP_SUMMARY"
           fi
+          python - <<'PY'
+          import json, pathlib
+          state=json.loads(pathlib.Path("data/state.json").read_text(encoding="utf-8"))
+          ok=state.get("checked",0); total=state.get("total",0)
+          print(f"Source fetch health: {ok}/{total}")
+          if ok < total:
+              print(f"::warning::{total-ok} of {total} bank sources could not be fetched. These are unverified.")
+          with open(__import__("os").environ["GITHUB_STEP_SUMMARY"],"a") as f:
+              f.write(f"公式情報取得: **{ok}/{total}件**。取得失敗した銀行は未確認として扱ってください。\\n")
+          PY
       - name: Configure Pages
         uses: actions/configure-pages@v5
       - name: Build publish-only directory
