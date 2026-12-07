@@ -1,0 +1,68 @@
+name: Weekly mortgage official-source check
+on:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/weekly.yml'
+      - 'index.html'
+      - 'scripts/**'
+      - 'requirements.txt'
+      - 'data/sources.json'
+  schedule:
+    # Monday 09:17 JST (00:17 UTC)
+    - cron: '17 0 * * 1'
+  workflow_dispatch:
+permissions:
+  contents: write
+  pages: write
+  id-token: write
+concurrency:
+  group: mortgage-weekly
+  cancel-in-progress: false
+jobs:
+  scan-and-publish:
+    runs-on: ubuntu-latest
+    timeout-minutes: 35
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+        with:
+          persist-credentials: true
+      - name: Prepare Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+          cache: 'pip'
+      - name: Install dependencies
+        run: pip install -r requirements.txt
+      - name: Scan official bank pages
+        id: scan
+        continue-on-error: true
+        run: python scripts/check.py
+      - name: Write scan results back to repository
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/state.json data/history.json data/snapshots.json
+          if ! git diff --cached --quiet; then
+            git commit -m "chore: refresh mortgage scan status [skip ci]"
+            git push
+          fi
+      - name: Summarize scan health
+        run: |
+          if [ "${{ steps.scan.outcome }}" != "success" ]; then
+            echo "::warning::全銀行の公式ページ取得に失敗した可能性があります。更新なしではありません。"
+            echo "⚠️ データ取得失敗。GitHub Pages上の取得状況を確認してください。" >> "$GITHUB_STEP_SUMMARY"
+          fi
+      - name: Configure Pages
+        uses: actions/configure-pages@v5
+      - name: Upload Pages contents
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: .
+      - name: Deploy to Pages
+        id: deployment
+        uses: actions/deploy-pages@v4
