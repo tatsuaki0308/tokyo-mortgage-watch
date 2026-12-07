@@ -1,0 +1,122 @@
+[
+  {
+    "id": "b01",
+    "name": "三菱UFJ銀行",
+    "url": "https://www.bk.mufg.jp/kariru/jutaku/yuuguu/index.html"
+  },
+  {
+    "id": "b02",
+    "name": "三井住友銀行",
+    "url": "https://www.smbc.co.jp/kojin/jutaku_loan/kinri/"
+  },
+  {
+    "id": "b03",
+    "name": "みずほ銀行",
+    "url": "https://www.mizuhobank.co.jp/loan_housing/index.html"
+  },
+  {
+    "id": "b04",
+    "name": "りそな銀行",
+    "url": "https://www.resonabank.co.jp/kojin/jutaku/kinri/index.html"
+  },
+  {
+    "id": "b05",
+    "name": "三井住友信託銀行",
+    "url": "https://www.smtb.jp/personal/loan/house"
+  },
+  {
+    "id": "b06",
+    "name": "ドコモSMTBネット銀行",
+    "url": "https://www.netbk.co.jp/contents/lineup/home-loan/"
+  },
+  {
+    "id": "b07",
+    "name": "SBI新生銀行",
+    "url": "https://www.sbishinseibank.co.jp/retail/housing/"
+  },
+  {
+    "id": "b08",
+    "name": "auじぶん銀行",
+    "url": "https://www.jibunbank.co.jp/products/homeloan/"
+  },
+  {
+    "id": "b09",
+    "name": "楽天銀行",
+    "url": "https://www.rakuten-bank.co.jp/home-loan/"
+  },
+  {
+    "id": "b10",
+    "name": "ソニー銀行",
+    "url": "https://sonybank.jp/products/hl/"
+  },
+  {
+    "id": "b11",
+    "name": "イオン銀行",
+    "url": "https://www.aeonbank.co.jp/loan/housing_loan/"
+  },
+  {
+    "id": "b12",
+    "name": "PayPay銀行",
+    "url": "https://www.paypay-bank.co.jp/mortgage/"
+  },
+  {
+    "id": "b13",
+    "name": "UI銀行",
+    "url": "https://www.uibank.co.jp/"
+  },
+  {
+    "id": "b14",
+    "name": "中央労働金庫",
+    "url": "https://chuo.rokin.com/"
+  },
+  {
+    "id": "b15",
+    "name": "きらぼし銀行",
+    "url": "https://www.kiraboshibank.co.jp/kariru/juutaku/shinki/"
+  },
+  {
+    "id": "b16",
+    "name": "武蔵野銀行",
+    "url": "https://www.musashinobank.co.jp/loan/housing/"
+  },
+  {
+    "id": "b17",
+    "name": "横浜銀行",
+    "url": "https://www.boy.co.jp/kojin/jutaku-loan/shinchiku/index.html"
+  },
+  {
+    "id": "b18",
+    "name": "千葉銀行",
+    "url": "https://www.chibabank.co.jp/kojin/services/loan/housing/housing_kinri_plan/kinri_housing"
+  },
+  {
+    "id": "b19",
+    "name": "神奈川銀行",
+    "url": "https://www.kanagawabank.co.jp/interest/rate/"
+  },
+  {
+    "id": "b20",
+    "name": "京葉銀行",
+    "url": "https://www.keiyobank.co.jp/individual/loan/housing/rate/"
+  },
+  {
+    "id": "b21",
+    "name": "東日本銀行",
+    "url": "https://www.higashi-nipponbank.co.jp/"
+  },
+  {
+    "id": "b22",
+    "name": "東京スター銀行",
+    "url": "https://www.tokyostarbank.co.jp/rate/loan_commission/"
+  },
+  {
+    "id": "b23",
+    "name": "静岡銀行",
+    "url": "https://www.shizuokabank.co.jp/personal/loan/housing/"
+  },
+  {
+    "id": "b24",
+    "name": "フラット35",
+    "url": "https://www.simulation.jhf.go.jp/flat35/kinri/index.php/rates/top"
+  }
+]
